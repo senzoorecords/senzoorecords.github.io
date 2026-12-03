@@ -548,7 +548,7 @@
   #art-home .hero-bg{ background-size:contain; background-repeat:no-repeat; background-position:center; }
   #art-home .hero-bg::before, #art-home .hero-bg::after{ content:""; position:absolute; inset:-40px; background-image:inherit; background-position:center; background-repeat:no-repeat; }
   #art-home .hero-bg::before{ background-size:cover; filter:blur(36px) brightness(.7); }
-  #art-home .hero-bg::after{ inset:0; background-size:contain; }
+  #art-home .hero-bg::after{ inset:0; background-size:100% auto; background-position:center bottom; }
   #art-home .hero-bg{ background-size:cover; }
   /* À propos sans photo */
   .about{ grid-template-columns:1fr; max-width:760px; }
