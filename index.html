@@ -375,11 +375,6 @@
   html.intro-on{ --d:2.3s; } :root{ --d:0.1s; }
   .landing{ min-height:100svh; display:flex; flex-direction:column; padding: 96px clamp(16px,3vw,40px) clamp(16px,3vw,40px); max-width:1320px; margin:0 auto; }
   .landing{ position:relative; }
-  .landing-car{ position:absolute; right:0; top:50%; z-index:3; width:min(66vw,1000px); aspect-ratio:1132/413; transform:translate(50%,-50%);
-    background:url(images/f1-car.webp) center/contain no-repeat; opacity:0; pointer-events:none; animation: carin 1.4s calc(var(--d) + .5s) var(--ease) forwards; }
-  @keyframes carin{ from{ opacity:0; transform:translate(62%,-50%); } to{ opacity:.2; transform:translate(50%,-50%); } }
-  @media (max-width:720px){ .landing-car{ width:96vw; top:34%; } }
-  @media (prefers-reduced-motion:reduce){ .landing-car{ animation:none; opacity:.2; } }
   .landing-head{ padding: clamp(10px,3vh,34px) 0 clamp(22px,4vh,40px); opacity:0; animation: rise .9s var(--d) var(--ease) forwards; }
   .landing-head .kicker{ font-size:0.75rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:14px; margin-bottom:16px; }
   .landing-head h1{ font-size:clamp(2.8rem,7vw,5.6rem); line-height:1; letter-spacing:-0.01em; }
@@ -431,6 +426,13 @@
   #professionnel h1{ line-height:.92; letter-spacing:0; }
   #professionnel h2{ line-height:1; }
   .pro-intro p.status, .landing-head .status{ font-weight:600; letter-spacing:.08em; font-size:1.15rem; }
+  .pro-intro{ position:relative; }
+  .pro-intro > div:not(.pro-car){ position:relative; z-index:1; }
+  .pro-car{ position:absolute; right:0; top:50%; z-index:0; height:min(125%,1000px); aspect-ratio:413/1132; transform:translate(50%,-50%);
+    background:url(images/f1-car.webp) center/contain no-repeat; opacity:0; pointer-events:none; animation: procar 1.4s .3s var(--ease) forwards; }
+  @keyframes procar{ from{ opacity:0; transform:translate(50%,-40%); } to{ opacity:.2; transform:translate(50%,-50%); } }
+  @media (max-width:720px){ .pro-car{ height:620px; top:42%; } }
+  @media (prefers-reduced-motion:reduce){ .pro-car{ animation:none; opacity:.2; } }
   .keyfigs{ padding-top:0; padding-bottom:0; }
   .keyfigs-grid{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:var(--surface-2); }
   .keyfig{ padding:34px 26px; border-left:1px solid var(--line); }
@@ -589,7 +591,6 @@
 <!-- ============================================================ -->
 <main id="accueil" data-view>
   <div class="landing">
-    <div class="landing-car" aria-hidden="true"></div>
     <div class="landing-head">
       <span class="kicker"><i class="chk" aria-hidden="true"></i>Portfolio</span>
       <h1>Enzo Maronnier</h1>
@@ -617,6 +618,7 @@
 <main id="professionnel" data-view hidden>
 
   <section class="pro-intro">
+    <div class="pro-car" aria-hidden="true"></div>
     <div>
       <span class="kicker pit"><i class="chk" aria-hidden="true"></i>Parcours professionnel</span>
       <h1>Enzo Maronnier</h1>
