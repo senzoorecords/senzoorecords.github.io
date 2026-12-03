@@ -426,13 +426,6 @@
   #professionnel h1{ line-height:.92; letter-spacing:0; }
   #professionnel h2{ line-height:1; }
   .pro-intro p.status, .landing-head .status{ font-weight:600; letter-spacing:.08em; font-size:1.15rem; }
-  .pro-intro{ position:relative; }
-  .pro-intro > div:not(.pro-car){ position:relative; z-index:1; }
-  .pro-car{ position:absolute; right:0; top:50%; z-index:0; height:min(125%,1000px); aspect-ratio:413/1132; transform:translate(50%,-50%);
-    background:url(images/f1-car.webp) center/contain no-repeat; opacity:0; pointer-events:none; animation: procar 1.4s .3s var(--ease) forwards; }
-  @keyframes procar{ from{ opacity:0; transform:translate(50%,-40%); } to{ opacity:.2; transform:translate(50%,-50%); } }
-  @media (max-width:720px){ .pro-car{ height:620px; top:42%; } }
-  @media (prefers-reduced-motion:reduce){ .pro-car{ animation:none; opacity:.2; } }
   .keyfigs{ padding-top:0; padding-bottom:0; }
   .keyfigs-grid{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:var(--surface-2); }
   .keyfig{ padding:34px 26px; border-left:1px solid var(--line); }
@@ -618,7 +611,6 @@
 <main id="professionnel" data-view hidden>
 
   <section class="pro-intro">
-    <div class="pro-car" aria-hidden="true"></div>
     <div>
       <span class="kicker pit"><i class="chk" aria-hidden="true"></i>Parcours professionnel</span>
       <h1>Enzo Maronnier</h1>
