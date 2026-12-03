@@ -38,82 +38,48 @@
   [hidden]{ display:none !important; }
   :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 
-  /* NAV : barre fixe + tiroir qui repousse le contenu vers le bas */
-  :root{ --push:0px; --ease:cubic-bezier(.22,.8,.2,1); }
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
+  /* NAV : bulles distinctes, sans bandeau */
+  :root{ --ease:cubic-bezier(.22,.8,.2,1); --pill-bg: color-mix(in srgb, var(--bg) 72%, transparent); }
+  header{ position:fixed; top:16px; left:0; right:0; z-index:50; pointer-events:none; }
   .bar{
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
-    padding: 18px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:0 clamp(16px,3vw,40px); margin:0 auto; max-width:1320px;
   }
-  .logo{
-    font-family:'Cormorant Garamond', serif; font-weight:500; font-size:1.35rem;
-    letter-spacing: 0.04em; text-decoration:none;
+  .pill{
+    pointer-events:auto; display:flex; align-items:center; gap:clamp(18px,2.4vw,30px);
+    background:var(--pill-bg); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid var(--line); border-radius:999px; padding:9px clamp(18px,2vw,26px);
   }
-  .logo span{ color: var(--accent); }
-  .menu-btn{
-    display:inline-flex; align-items:center; gap:14px; background:transparent; border:0; cursor:pointer;
-    color:var(--muted); font-family:'Jost',sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase;
-    padding:8px 0; transition:color .2s;
-  }
-  .menu-btn:hover, .menu-btn[aria-expanded="true"]{ color:var(--text); }
-  .menu-icon{ position:relative; width:24px; height:10px; display:block; }
-  .menu-icon::before, .menu-icon::after{
-    content:''; position:absolute; left:0; right:0; height:1px; background:currentColor;
-    transition: transform .55s var(--ease), top .55s var(--ease);
-  }
-  .menu-icon::before{ top:0; } .menu-icon::after{ top:9px; }
-  .menu-btn[aria-expanded="true"] .menu-icon::before{ top:4.5px; transform:rotate(45deg); }
-  .menu-btn[aria-expanded="true"] .menu-icon::after{ top:4.5px; transform:rotate(-45deg); }
-
-  .drawer{
-    height:var(--push); overflow:hidden; visibility:hidden; border-top:1px solid transparent;
-    transition: height .55s var(--ease), border-color .55s var(--ease), visibility 0s linear .55s;
-  }
-  header[data-open="true"] .drawer{ visibility:visible; border-top-color:var(--line); transition-delay:0s; }
-  .drawer-inner{ max-width:1180px; margin:0 auto; padding:14px clamp(20px,5vw,56px); opacity:0; transform:translateY(-6px);
-    transition: opacity .4s ease, transform .55s var(--ease); }
-  header[data-open="true"] .drawer-inner{ opacity:1; transform:none; transition-delay:.12s; }
-  .header-push{ height:var(--push); transition: height .55s var(--ease); }
-  .no-anim, .no-anim *{ transition:none !important; }
-
-  .nav-right{ display:flex; align-items:center; gap:clamp(24px,4vw,48px); }
-  .tabs{ display:flex; gap:clamp(22px,3vw,40px); margin-right:auto; }
+  .logo{ gap:.28em; font-family:"Cormorant Garamond", serif; font-weight:600; font-size:1.2rem; letter-spacing:0.04em; text-decoration:none; white-space:nowrap; }
+  .logo span{ color:var(--accent); }
+  .tabs{ display:flex; gap:clamp(18px,2.4vw,32px); }
   .tab, .nav-contact{
-    text-decoration:none; color:var(--muted); font-size:0.8rem;
-    letter-spacing:0.14em; text-transform:uppercase; transition: color .2s;
-    position:relative; padding:6px 0;
+    text-decoration:none; color:var(--muted); font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase;
+    transition:color .2s; position:relative; padding:5px 0;
   }
-  .tab::after{
-    content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
-    background: var(--accent); transform: scaleX(0); transform-origin:left;
-    transition: transform .3s ease;
-  }
-  .tab:hover, .nav-contact:hover{ color: var(--text); }
-  .tab[aria-current="page"]{ color: var(--text); }
-  .tab[aria-current="page"]::after{ transform: scaleX(1); }
-  .nav-contact{ padding-left:clamp(24px,4vw,48px); border-left:1px solid var(--line); }
-  .nav-ig{ display:inline-flex; align-items:center; color:var(--muted); margin-left:-14px; transition: color .2s; }
+  .tab::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--accent);
+    transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+  .tab:hover, .nav-contact:hover{ color:var(--text); }
+  .tab[aria-current="page"]{ color:var(--text); }
+  .tab[aria-current="page"]::after{ transform:scaleX(1); }
+  .nav-ig{ display:inline-flex; align-items:center; color:var(--muted); transition:color .2s; }
   .nav-ig:hover{ color:var(--accent); }
   .lang-toggle{
-    background:transparent; border:1px solid var(--line); color:var(--muted); cursor:pointer;
-    font-family:'Jost', sans-serif; font-size:0.72rem; letter-spacing:0.14em; padding:6px 11px;
-    margin-left:-12px; transition: color .2s, border-color .2s;
+    background:transparent; border:1px solid var(--line); border-radius:999px; color:var(--muted); cursor:pointer;
+    font-family:'Jost',sans-serif; font-size:0.7rem; letter-spacing:0.14em; padding:5px 11px; transition:color .2s, border-color .2s;
   }
   .lang-toggle:hover{ color:var(--accent); border-color:var(--accent); }
+  .bar-right{ display:flex; align-items:center; gap:10px; }
   @media (max-width:720px){
-    .bar{ padding-top:14px; padding-bottom:14px; }
-    .logo{ font-size:1.2rem; }
-    .nav-right{ flex-wrap:wrap; gap:0; }
-    .tabs{ width:100%; display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 0 12px; border-bottom:1px solid var(--line); }
-    .tab{ text-align:center; padding:13px 0; }
-    .tab::after{ bottom:-1px; }
-    .nav-contact{ border-left:0; padding-left:0; margin-right:auto; }
-    .nav-ig{ margin:0; } .lang-toggle{ margin:0 0 0 16px; }
+    header{ top:10px; }
+    .bar{ flex-wrap:wrap; row-gap:8px; justify-content:space-between; }
+    .pill{ padding:8px 16px; gap:14px; }
+    .logo{ font-size:1.05rem; }
+    .bar-right{ gap:8px; }
+    .pill-tabs{ order:3; width:100%; justify-content:center; }
+    .tabs{ gap:28px; }
+    .pill-links{ gap:12px; }
+    .nav-contact{ display:none; }
   }
 
   /* HERO artistique : bannière plein écran */
@@ -183,9 +149,9 @@
   }
 
   /* SECTIONS communes */
-  section{ padding: 110px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto; scroll-margin-top:calc(72px + var(--push)); }
+  section{ padding: 110px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto; scroll-margin-top:72px; }
   section.hero-banner{ max-width:none; margin:0; padding: 140px 24px 0; scroll-margin-top:0; }
-  @media (max-width:720px){ section{ scroll-margin-top:calc(64px + var(--push)); } section.hero-banner{ scroll-margin-top:0; } }
+  @media (max-width:720px){ section{ scroll-margin-top:64px; } section.hero-banner{ scroll-margin-top:0; } }
   .section-head{
     display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
     margin-bottom:56px; padding-bottom:24px; border-bottom:1px solid var(--line); flex-wrap:wrap;
@@ -207,7 +173,15 @@
     display:grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(40px,7vw,96px); align-items:center;
   }
   .pro-intro .kicker{ font-size:0.75rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:22px; }
-  .pro-intro h1{ font-size: clamp(2.6rem, 5.6vw, 4.5rem); line-height:1.05; max-width:16ch; text-wrap:balance; }
+  .pro-intro h1{ font-size: clamp(3.2rem, 8vw, 6.4rem); line-height:.98; letter-spacing:-0.01em; max-width:none; text-wrap:balance; }
+  .pro-intro .pit{ display:flex; align-items:center; gap:14px; }
+  .chk{ width:32px; height:12px; flex:none; opacity:.85;
+    background: conic-gradient(var(--accent) 25%, transparent 0 50%, var(--accent) 0 75%, transparent 0) 0 0/12px 12px; }
+  .pro-intro p.status{ display:flex; align-items:center; gap:12px; margin-top:26px; color:var(--text); font-size:1.02rem; letter-spacing:.02em; }
+  .live{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(196,164,107,.5); animation:pulse 2.4s infinite; flex:none; }
+  @keyframes pulse{ 70%{ box-shadow:0 0 0 9px rgba(196,164,107,0); } 100%{ box-shadow:0 0 0 0 rgba(196,164,107,0); } }
+  @media (prefers-reduced-motion:reduce){ .live{ animation:none; } }
+  .pro-intro p.goal{ margin-top:14px; font-size:1rem; }
   .pro-intro p{ margin:28px 0 0; color:var(--muted); font-size:1.12rem; line-height:1.85; max-width:54ch; }
   .pro-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
   .pro-portrait{ aspect-ratio:4/5; width:100%; max-width:430px; justify-self:end; }
@@ -517,30 +491,24 @@
 <body>
 <div class="container">
 
-<header id="site-header" data-open="true">
+<header id="site-header">
   <nav class="bar" aria-label="Navigation principale">
-    <a class="logo" href="#">Enzo <span>Maronnier</span></a>
-    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="true" aria-controls="drawer">
-      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
-    </button>
-  </nav>
-  <div class="drawer" id="drawer">
-    <div class="drawer-inner" id="drawer-inner">
-      <div class="nav-right">
-        <div class="tabs">
-          <a class="tab" href="#professionnel" data-tab="professionnel" aria-current="page">Professionnel</a>
-          <a class="tab" href="#artistique" data-tab="artistique">Artistique</a>
-        </div>
-        <a class="nav-contact" href="mailto:enzomaronnier.pro@gmail.com" data-contact>Contact</a>
-        <a class="nav-ig" href="https://www.instagram.com/by.senzoo" target="_blank" rel="noopener" aria-label="Instagram @by.senzoo" title="Instagram @by.senzoo">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-      </a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language" lang="en">EN</button>
+    <a class="pill logo" href="#">Enzo <span>Maronnier</span></a>
+    <div class="pill pill-tabs">
+      <div class="tabs">
+        <a class="tab" href="#professionnel" data-tab="professionnel" aria-current="page">Professionnel</a>
+        <a class="tab" href="#artistique" data-tab="artistique">Artistique</a>
       </div>
     </div>
-  </div>
+    <div class="pill pill-links">
+      <a class="nav-contact" href="mailto:enzomaronnier.pro@gmail.com" data-contact>Contact</a>
+      <a class="nav-ig" href="https://www.instagram.com/by.senzoo" target="_blank" rel="noopener" aria-label="Instagram @by.senzoo" title="Instagram @by.senzoo">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language" lang="en">EN</button>
+    </div>
+  </nav>
 </header>
-<div class="header-push" aria-hidden="true"></div>
 
 <!-- ============================================================ -->
 <!-- ONGLET PROFESSIONNEL                                         -->
@@ -549,9 +517,10 @@
 
   <section class="pro-intro">
     <div>
-      <span class="kicker">Parcours professionnel</span>
-      <h1>Conseil, vente et marketing du luxe</h1>
-      <p>Étudiant en deuxième année du Programme Grande École de KEDGE Business School, avec une spécialisation en marketing du luxe. Projet professionnel tourné vers la vente automobile de luxe, porté par un intérêt marqué pour le sport mécanique et la photographie.</p>
+      <span class="kicker pit"><i class="chk" aria-hidden="true"></i>Parcours professionnel</span>
+      <h1>Enzo Maronnier</h1>
+      <p class="status"><span class="live" aria-hidden="true"></span>Sales Buyer chez Zefir, Paris · M1 KEDGE, marketing du luxe</p>
+      <p class="goal">Cap sur la régie et l'événementiel du sport automobile, avec un goût marqué pour la mécanique et la photographie.</p>
       <div class="pro-cta">
         <a class="btn btn-primary" href="documents/cv-enzo-maronnier.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
         <a class="btn btn-outline" href="https://www.linkedin.com/in/enzo-maronnier-24361b270/" target="_blank" rel="noopener">Profil LinkedIn</a>
@@ -1121,37 +1090,10 @@
     route();
   })();
 
-  /* Menu : tiroir qui repousse le contenu vers le bas, état mémorisé */
-  (function(){
-    var header = document.getElementById('site-header'), btn = document.getElementById('menu-btn'),
-        inner = document.getElementById('drawer-inner'), root = document.documentElement;
-    if (!header || !btn || !inner) return;
-    var KEY = 'menu-open', open = true;
-    try { if (localStorage.getItem(KEY) === '0') open = false; } catch (e) {}
-    function measure(){ return inner.offsetHeight + 1; }
-    function render(){
-      header.setAttribute('data-open', open ? 'true' : 'false');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      root.style.setProperty('--push', open ? measure() + 'px' : '0px');
-    }
-    function set(v, persist){
-      open = v; render();
-      if (persist) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }
-    }
-    root.classList.add('no-anim'); render();
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('no-anim'); }); });
-    btn.addEventListener('click', function(){ set(!open, true); });
-    header.addEventListener('keydown', function(e){ if (e.key === 'Escape' && open) { set(false, true); btn.focus(); } });
-    if (window.ResizeObserver) new ResizeObserver(function(){ if (open) root.style.setProperty('--push', measure() + 'px'); }).observe(inner);
-    window.addEventListener('resize', function(){ if (open) root.style.setProperty('--push', measure() + 'px'); });
-    /* sur téléphone, le tiroir se referme après le choix d'un onglet */
-    header.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ if (window.innerWidth <= 720) set(false, false); }); });
-  })();
-
   /* Langue : français (par défaut) ou anglais. Les textes français restent dans le HTML ;
      le dictionnaire EN associe chaque texte français à sa traduction. */
   (function(){
-    var EN = {"Trois expériences, une ligne d'arrivée":"Three experiences, one finish line","Arrivée":"Finish","Objectif":"Goal","Régie et événementiel du sport automobile":"Motorsport operations and events","Ligne d'arrivée":"Finish line","Régie, organisation et gestion d'événements de sport automobile.":"Race control, organization and management of motorsport events.","Projet professionnel tourné vers la régie, l'organisation et la gestion événementielle du sport automobile, porté par un intérêt marqué pour le sport mécanique et la photographie, et appuyé par le pilotage logistique d'un gala de 250 personnes. Spécialisation en marketing du luxe à KEDGE Business School.":"Career goal in motorsport operations, organization and event management, driven by a strong interest in motorsport and photography, and backed by managing the logistics of a 250-guest gala. Luxury marketing specialization at KEDGE Business School.","Survol ou toucher d'un secteur pour zoomer":"Hover or tap a sector to zoom in","Gala de 250 personnes : logistique et communication.":"250-guest gala: logistics and communication.","Stratégie de contenu digital de la commune.":"Digital content strategy for the town.","Plus de 4 000 appels et 60 % de conversion en entrant.":"4,000+ calls and a 60% inbound conversion rate.","Tracé du circuit avec ses trois secteurs, chacun correspondant à une expérience professionnelle":"Race track with its three sectors, each matching a professional experience","Formation et langues":"Education and languages","Pilotage de la logistique et de la communication d'un gala de 250 personnes, en coordination de plusieurs équipes.":"Management of the logistics and communication of a 250-guest gala, coordinating several teams.","Trois expériences, une trajectoire":"Three experiences, one trajectory","Tracé de circuit divisé en trois secteurs, chacun correspondant à une expérience professionnelle":"Race track divided into three sectors, each matching a professional experience","Pilotage en autonomie de la stratégie de contenu digital de la commune.":"Independent management of the town's digital content strategy.","Circuit":"Circuit","Trois secteurs, une trajectoire":"Three sectors, one trajectory","Du départ à l'arrivée":"From start to finish","Tracé de circuit divisé en trois secteurs, chacun correspondant à une étape du parcours":"Race track divided into three sectors, each matching a stage of my background","Arrivée : vente automobile de luxe":"Finish: luxury automotive sales","Secteur 1":"Sector 1","Secteur 2":"Sector 2","Secteur 3":"Sector 3","2022 à 2024":"2022 to 2024","2024 à 2025":"2024 to 2025","2026":"2026","Rigueur, culture générale et sous-admissibilité à l'ENS Paris-Saclay.":"Rigor, broad general knowledge and sub-admissibility to ENS Paris-Saclay.","KEDGE, engagement et terrain":"KEDGE, involvement and hands-on experience","Entrée au Programme Grande École, gala de 250 personnes au KEDGE Motors Club, communication digitale à la mairie de Saint-Leu.":"Start of the Programme Grande École, a 250-guest gala at KEDGE Motors Club, digital communication at the Saint-Leu town hall.","Sales Buyer chez Zefir":"Sales Buyer at Zefir","Plus de 4 000 appels traités, avec 60 % de conversion sur les appels entrants.":"More than 4,000 calls handled, with a 60% conversion rate on inbound calls.","Chaque ligne a son caractère":"Every line has its character","Prestations":"Services","Photographie d'événements et sur mesure":"Event and bespoke photography","Sur devis":"Quotes on request","Au-delà du portfolio, je propose des prestations photographiques : couverture d'événements automobiles, rassemblements et rallyes, séances en extérieur, ainsi que projets sur mesure pour des marques, des clubs et des particuliers. Chaque mission est préparée avec le client, de l'intention visuelle à la livraison des images retouchées.":"Beyond the portfolio, I offer photography services: coverage of automotive events, gatherings and rallies, outdoor sessions, and bespoke projects for brands, clubs and individuals. Each assignment is prepared with the client, from visual intent to delivery of the retouched images.","Demander un devis":"Request a quote","Chiffres clés":"Key figures","Appels traités":"Calls handled","Conversion sur appels entrants":"Inbound call conversion","Invités pour un gala piloté":"Guests at a gala I managed","Voir toute la galerie":"View the full gallery","Réduire la galerie":"Collapse the gallery","Travaux réalisés sous la supervision de":"Work completed under the supervision of",", Senior Lecturer en marketing du luxe à KEDGE Business School, docteur en marketing de la Hanken School of Economics (Finlande).":", Senior Lecturer in Luxury Marketing at KEDGE Business School, PhD in marketing from the Hanken School of Economics (Finland).","Professionnel": "Professional", "Artistique": "Artistic", "Parcours professionnel": "Professional background", "Conseil, vente et marketing du luxe": "Luxury advisory, sales and marketing", "Étudiant en deuxième année du Programme Grande École de KEDGE Business School, avec une spécialisation en marketing du luxe. Projet professionnel tourné vers la vente automobile de luxe, porté par un intérêt marqué pour le sport mécanique et la photographie.": "Second-year student in the Programme Grande École at KEDGE Business School, specializing in luxury marketing. Career goal in luxury automotive sales, driven by a strong interest in motorsport and photography.", "Télécharger le CV": "Download CV", "Profil LinkedIn": "LinkedIn profile", "Parcours": "Background", "Expériences et formation": "Experience and education", "De la relation client au luxe automobile": "From customer relations to luxury automotive", "Expériences": "Experience", "Janvier à juillet 2026": "January to July 2026", "Stage Sales Buyer": "Sales Buyer internship", "Traitement de plus de 4 000 appels, avec un taux de conversion de 60 % sur les appels entrants et de 40 % sur les appels sortants, suivi et analysé en continu. Négociation et gestion d'un portefeuille de biens immobiliers sur le marché parisien, en autonomie sur l'ensemble du cycle de négociation.": "Handled more than 4,000 calls, with a 60% conversion rate on inbound calls and 40% on outbound calls, tracked and analyzed continuously. Negotiation and management of a portfolio of properties on the Paris market, working independently across the entire negotiation cycle.", "Juin à juillet 2025": "June to July 2025", "Assistant en communication et management": "Communication and Management Assistant", "Mairie de Saint-Leu, La Réunion": "Saint-Leu Town Hall, La Réunion", "Pilotage en autonomie de la stratégie de contenu digital de la commune, avec suivi hebdomadaire des retombées et ajustement de la ligne éditoriale. Production de supports de communication, de la conception à la diffusion, dans des délais courts.": "Independent management of the town's digital content strategy, with weekly tracking of results and adjustment of the editorial line. Production of communication materials, from design to distribution, within tight deadlines.", "Novembre 2024 à décembre 2025": "November 2024 to December 2025", "Responsable Transition Impact": "Transition & Impact Manager", "Pilotage de la logistique et de la communication d'un gala de 250 personnes, en coordination de plusieurs équipes. Structuration de la communication événementielle, de la stratégie de diffusion au bilan post-événement.": "Management of the logistics and communication of a 250-guest gala, coordinating several teams. Structuring of event communication, from distribution strategy to post-event review.", "Formation": "Education", "Septembre 2024 à juin 2028": "September 2024 to June 2028", "Cursus entièrement en anglais. Principales matières : comptabilité, finance, droit des affaires, gestion de projet et de coûts, analyse de données, marketing, ressources humaines, RSE. Spécialisation en master : marketing du luxe.": "Fully English-taught program. Main subjects: accounting, finance, business law, project and cost management, data analysis, marketing, human resources, CSR. Master's specialization: luxury marketing.", "Septembre 2022 à juin 2024": "September 2022 to June 2024", "Classes préparatoires B/L": "Preparatory classes B/L (Humanities and Social Sciences)", "Lycée Marguerite Jauzelon, Saint-Denis de La Réunion": "Lycée Marguerite Jauzelon, Saint-Denis, La Réunion", "Sous-admissibilité à l'ENS Paris-Saclay.": "Sub-admissible to ENS Paris-Saclay.", "Langues": "Languages", "Niveaux": "Levels", "Anglais C1, espagnol B2, japonais débutant": "English C1, Spanish B2, Japanese beginner", "Français langue maternelle et créole réunionnais. TOEFL iBT 104/120.": "French (native) and Réunion Creole. TOEFL iBT 104/120.", "Langue et outils": "Language and tools", "Scores officiels": "Official scores", "17 janvier 2026": "January 17, 2026", "ETS, niveau C1 du CECRL": "ETS, CEFR level C1", "Lecture 30/30, compréhension orale 26/30, expression orale 26/30, expression écrite 22/30.": "Reading 30/30, Listening 26/30, Speaking 26/30, Writing 22/30.", "13 décembre 2024": "December 13, 2024", "Isograd, centre d'examen KEDGE Business School": "Isograd, KEDGE Business School exam center", "Niveau avancé, attesté par certificat officiel.": "Advanced level, attested by official certificate.", "Rendus académiques": "Academic work", "Dossiers, études et présentations": "Case studies, reports and presentations", "Sélection de travaux de groupe réalisés durant le master à KEDGE Business School, consultables au format PDF.": "A selection of group projects completed during the master's program at KEDGE Business School, available as PDF.", "Étude de cas · International Luxury": "Case study · International Luxury", "Hermès au Moyen-Orient": "Hermès in the Middle East", "Arbitrage entre héritage français et attentes culturelles des Émirats et du Koweït. Recommandation d'une collection équestre capsule, d'un défilé dans le désert et de pop-ups sur invitation. Validation du projet par Alexia Glere, Client Experience Project Manager chez Hermès, avec mention de la qualité du travail.": "Balancing French heritage with the cultural expectations of the Emirates and Kuwait. Recommendation of an equestrian capsule collection, a desert fashion show and invitation-only pop-ups. Project validated by Alexia Glere, Client Experience Project Manager at Hermès, who praised the quality of the work.", "Consulter le PDF": "View PDF", "Rapport · Experiential Luxury": "Report · Experiential Luxury", "Octobre 2025": "October 2025", "Van Cleef & Arpels : l'authentification comme expérience": "Van Cleef & Arpels: authentication as an experience", "Analyse de la transformation d'un service d'authentification de bijoux en parcours émotionnel et immersif, au service de la confiance et de l'exclusivité.": "Analysis of how a jewelry authentication service is turned into an emotional, immersive journey serving trust and exclusivity.", "Rapport · The World of Luxury": "Report · The World of Luxury", "Chanel Voyage : l'expérience yachting": "Chanel Voyage: the yachting experience", "Concept de voyage en mer entre haute couture et savoir-faire, prolongeant l'héritage de Gabrielle Chanel et son lien avec la mer.": "A voyage-at-sea concept blending haute couture and craftsmanship, extending Gabrielle Chanel's heritage and her bond with the sea.", "Rapport · Digital Luxury": "Report · Digital Luxury", "Décembre 2025": "December 2025", "Prada : une expérience digitale": "Prada: a digital experience", "Étude d'une expérience en ligne qui prolonge la rencontre de service en boutique, du positionnement de la marque à la stratégie de mise en œuvre.": "Study of an online experience that extends the in-store service encounter, from brand positioning to implementation strategy.", "Échanger sur une opportunité": "Let's discuss an opportunity", "Réponse sous 48 h": "Reply within 48 hours", "Réponse sous 48h": "Reply within 48 hours", "Pour toute opportunité ou prise de contact, un message suffit. Le CV est également téléchargeable en PDF.": "For any opportunity or inquiry, a message is all it takes. The CV is also available as a PDF.", "E-mail": "Email", "Curriculum vitæ": "Curriculum vitae", "Télécharger le PDF": "Download PDF", "Photographie — Automobile · Architecture · Nature": "Photography — Automotive · Architecture · Nature", "L'instant, la ligne, la lumière": "The moment, the line, the light", "Enzo Maronnier. Un regard porté sur l'automobile de caractère, l'architecture et les paysages qui prennent le temps.": "Enzo Maronnier. A perspective on distinctive automobiles, architecture and landscapes that stand the test of time.", "Voir la galerie": "View the gallery", "Prendre contact": "Get in touch", "Galerie": "Gallery", "Tout": "All", "Automobile": "Automotive", "Dernière danse, Catalogne": "Last dance, Catalonia", "Roue contre roue": "Wheel to wheel", "Dino, rayonnante": "Dino, radiant", "Formes sous saule": "Shapes beneath a willow", "En direct": "Live", "Sur Instagram": "On Instagram", "Avant / Après": "Before / After", "Retouche photo": "Photo retouching", "Un aperçu du travail": "A glimpse of the work", "Un aperçu de mon travail de retouche : glisse le curseur pour comparer la photo brute et sa version finale.": "A glimpse of my retouching work: drag the slider to compare the raw photo with its final version.", "Cinéma": "Cinema", "Court métrage": "Short film", "Prochainement": "Coming soon", "Un court métrage dans lequel j'ai joué sera présenté ici : synopsis, affiche et extrait vidéo, dès sa diffusion.": "A short film in which I acted will be presented here: synopsis, poster and video excerpt, as soon as it is released.", "À propos": "About", "Le photographe": "The photographer", "Étudiant à KEDGE Business School, je partage mon temps entre la finance et la photographie. Cette dernière est née d'une passion pour l'automobile de caractère, avant de s'élargir à l'architecture et aux paysages qui l'entourent.": "A student at KEDGE Business School, I split my time between finance and photography. The latter grew out of a passion for distinctive automobiles before widening to architecture and the landscapes around them.", "Mon approche reste la même quel que soit le sujet : chercher la ligne juste, la lumière du bon moment, et cette forme de permanence qui distingue un objet ou un lieu bien pensé.": "My approach stays the same whatever the subject: finding the right line, the light of the right moment, and that sense of permanence that sets apart a well-conceived object or place.", "Ce site est aussi le point de départ d'un futur service de prestation photographique, pensé pour des événements automobiles, des séances en extérieur et des projets sur mesure.": "This site is also the starting point of a future photography service, designed for automotive events, outdoor sessions and tailor-made projects.", "Année de pratique": "Year of practice", "Clichés en ligne": "Shots online", "Univers explorés": "Worlds explored", "Découvrir mon parcours professionnel": "Discover my professional background", "Discutons de votre projet": "Let's talk about your project", "Nom": "Name", "Envoyer": "Send", "Localisation": "Location", "Réseaux": "Social", "Suivre le travail": "Follow the work", "Retrouvez-moi ailleurs": "Find me elsewhere", "Portfolio professionnel et artistique": "Professional and artistic portfolio", "Navigation principale": "Main navigation", "Portrait d'Enzo Maronnier": "Portrait of Enzo Maronnier", "Emplacement réservé au court métrage": "Placeholder for the short film"};
+    var EN = {"Sales Buyer chez Zefir, Paris · M1 KEDGE, marketing du luxe":"Sales Buyer at Zefir, Paris · KEDGE M1, luxury marketing","Cap sur la régie et l'événementiel du sport automobile, avec un goût marqué pour la mécanique et la photographie.":"Heading for motorsport operations and events, with a strong taste for mechanics and photography.","Trois expériences, une ligne d'arrivée":"Three experiences, one finish line","Arrivée":"Finish","Objectif":"Goal","Régie et événementiel du sport automobile":"Motorsport operations and events","Ligne d'arrivée":"Finish line","Régie, organisation et gestion d'événements de sport automobile.":"Race control, organization and management of motorsport events.","Projet professionnel tourné vers la régie, l'organisation et la gestion événementielle du sport automobile, porté par un intérêt marqué pour le sport mécanique et la photographie, et appuyé par le pilotage logistique d'un gala de 250 personnes. Spécialisation en marketing du luxe à KEDGE Business School.":"Career goal in motorsport operations, organization and event management, driven by a strong interest in motorsport and photography, and backed by managing the logistics of a 250-guest gala. Luxury marketing specialization at KEDGE Business School.","Survol ou toucher d'un secteur pour zoomer":"Hover or tap a sector to zoom in","Gala de 250 personnes : logistique et communication.":"250-guest gala: logistics and communication.","Stratégie de contenu digital de la commune.":"Digital content strategy for the town.","Plus de 4 000 appels et 60 % de conversion en entrant.":"4,000+ calls and a 60% inbound conversion rate.","Tracé du circuit avec ses trois secteurs, chacun correspondant à une expérience professionnelle":"Race track with its three sectors, each matching a professional experience","Formation et langues":"Education and languages","Pilotage de la logistique et de la communication d'un gala de 250 personnes, en coordination de plusieurs équipes.":"Management of the logistics and communication of a 250-guest gala, coordinating several teams.","Trois expériences, une trajectoire":"Three experiences, one trajectory","Tracé de circuit divisé en trois secteurs, chacun correspondant à une expérience professionnelle":"Race track divided into three sectors, each matching a professional experience","Pilotage en autonomie de la stratégie de contenu digital de la commune.":"Independent management of the town's digital content strategy.","Circuit":"Circuit","Trois secteurs, une trajectoire":"Three sectors, one trajectory","Du départ à l'arrivée":"From start to finish","Tracé de circuit divisé en trois secteurs, chacun correspondant à une étape du parcours":"Race track divided into three sectors, each matching a stage of my background","Arrivée : vente automobile de luxe":"Finish: luxury automotive sales","Secteur 1":"Sector 1","Secteur 2":"Sector 2","Secteur 3":"Sector 3","2022 à 2024":"2022 to 2024","2024 à 2025":"2024 to 2025","2026":"2026","Rigueur, culture générale et sous-admissibilité à l'ENS Paris-Saclay.":"Rigor, broad general knowledge and sub-admissibility to ENS Paris-Saclay.","KEDGE, engagement et terrain":"KEDGE, involvement and hands-on experience","Entrée au Programme Grande École, gala de 250 personnes au KEDGE Motors Club, communication digitale à la mairie de Saint-Leu.":"Start of the Programme Grande École, a 250-guest gala at KEDGE Motors Club, digital communication at the Saint-Leu town hall.","Sales Buyer chez Zefir":"Sales Buyer at Zefir","Plus de 4 000 appels traités, avec 60 % de conversion sur les appels entrants.":"More than 4,000 calls handled, with a 60% conversion rate on inbound calls.","Chaque ligne a son caractère":"Every line has its character","Prestations":"Services","Photographie d'événements et sur mesure":"Event and bespoke photography","Sur devis":"Quotes on request","Au-delà du portfolio, je propose des prestations photographiques : couverture d'événements automobiles, rassemblements et rallyes, séances en extérieur, ainsi que projets sur mesure pour des marques, des clubs et des particuliers. Chaque mission est préparée avec le client, de l'intention visuelle à la livraison des images retouchées.":"Beyond the portfolio, I offer photography services: coverage of automotive events, gatherings and rallies, outdoor sessions, and bespoke projects for brands, clubs and individuals. Each assignment is prepared with the client, from visual intent to delivery of the retouched images.","Demander un devis":"Request a quote","Chiffres clés":"Key figures","Appels traités":"Calls handled","Conversion sur appels entrants":"Inbound call conversion","Invités pour un gala piloté":"Guests at a gala I managed","Voir toute la galerie":"View the full gallery","Réduire la galerie":"Collapse the gallery","Travaux réalisés sous la supervision de":"Work completed under the supervision of",", Senior Lecturer en marketing du luxe à KEDGE Business School, docteur en marketing de la Hanken School of Economics (Finlande).":", Senior Lecturer in Luxury Marketing at KEDGE Business School, PhD in marketing from the Hanken School of Economics (Finland).","Professionnel": "Professional", "Artistique": "Artistic", "Parcours professionnel": "Professional background", "Conseil, vente et marketing du luxe": "Luxury advisory, sales and marketing", "Étudiant en deuxième année du Programme Grande École de KEDGE Business School, avec une spécialisation en marketing du luxe. Projet professionnel tourné vers la vente automobile de luxe, porté par un intérêt marqué pour le sport mécanique et la photographie.": "Second-year student in the Programme Grande École at KEDGE Business School, specializing in luxury marketing. Career goal in luxury automotive sales, driven by a strong interest in motorsport and photography.", "Télécharger le CV": "Download CV", "Profil LinkedIn": "LinkedIn profile", "Parcours": "Background", "Expériences et formation": "Experience and education", "De la relation client au luxe automobile": "From customer relations to luxury automotive", "Expériences": "Experience", "Janvier à juillet 2026": "January to July 2026", "Stage Sales Buyer": "Sales Buyer internship", "Traitement de plus de 4 000 appels, avec un taux de conversion de 60 % sur les appels entrants et de 40 % sur les appels sortants, suivi et analysé en continu. Négociation et gestion d'un portefeuille de biens immobiliers sur le marché parisien, en autonomie sur l'ensemble du cycle de négociation.": "Handled more than 4,000 calls, with a 60% conversion rate on inbound calls and 40% on outbound calls, tracked and analyzed continuously. Negotiation and management of a portfolio of properties on the Paris market, working independently across the entire negotiation cycle.", "Juin à juillet 2025": "June to July 2025", "Assistant en communication et management": "Communication and Management Assistant", "Mairie de Saint-Leu, La Réunion": "Saint-Leu Town Hall, La Réunion", "Pilotage en autonomie de la stratégie de contenu digital de la commune, avec suivi hebdomadaire des retombées et ajustement de la ligne éditoriale. Production de supports de communication, de la conception à la diffusion, dans des délais courts.": "Independent management of the town's digital content strategy, with weekly tracking of results and adjustment of the editorial line. Production of communication materials, from design to distribution, within tight deadlines.", "Novembre 2024 à décembre 2025": "November 2024 to December 2025", "Responsable Transition Impact": "Transition & Impact Manager", "Pilotage de la logistique et de la communication d'un gala de 250 personnes, en coordination de plusieurs équipes. Structuration de la communication événementielle, de la stratégie de diffusion au bilan post-événement.": "Management of the logistics and communication of a 250-guest gala, coordinating several teams. Structuring of event communication, from distribution strategy to post-event review.", "Formation": "Education", "Septembre 2024 à juin 2028": "September 2024 to June 2028", "Cursus entièrement en anglais. Principales matières : comptabilité, finance, droit des affaires, gestion de projet et de coûts, analyse de données, marketing, ressources humaines, RSE. Spécialisation en master : marketing du luxe.": "Fully English-taught program. Main subjects: accounting, finance, business law, project and cost management, data analysis, marketing, human resources, CSR. Master's specialization: luxury marketing.", "Septembre 2022 à juin 2024": "September 2022 to June 2024", "Classes préparatoires B/L": "Preparatory classes B/L (Humanities and Social Sciences)", "Lycée Marguerite Jauzelon, Saint-Denis de La Réunion": "Lycée Marguerite Jauzelon, Saint-Denis, La Réunion", "Sous-admissibilité à l'ENS Paris-Saclay.": "Sub-admissible to ENS Paris-Saclay.", "Langues": "Languages", "Niveaux": "Levels", "Anglais C1, espagnol B2, japonais débutant": "English C1, Spanish B2, Japanese beginner", "Français langue maternelle et créole réunionnais. TOEFL iBT 104/120.": "French (native) and Réunion Creole. TOEFL iBT 104/120.", "Langue et outils": "Language and tools", "Scores officiels": "Official scores", "17 janvier 2026": "January 17, 2026", "ETS, niveau C1 du CECRL": "ETS, CEFR level C1", "Lecture 30/30, compréhension orale 26/30, expression orale 26/30, expression écrite 22/30.": "Reading 30/30, Listening 26/30, Speaking 26/30, Writing 22/30.", "13 décembre 2024": "December 13, 2024", "Isograd, centre d'examen KEDGE Business School": "Isograd, KEDGE Business School exam center", "Niveau avancé, attesté par certificat officiel.": "Advanced level, attested by official certificate.", "Rendus académiques": "Academic work", "Dossiers, études et présentations": "Case studies, reports and presentations", "Sélection de travaux de groupe réalisés durant le master à KEDGE Business School, consultables au format PDF.": "A selection of group projects completed during the master's program at KEDGE Business School, available as PDF.", "Étude de cas · International Luxury": "Case study · International Luxury", "Hermès au Moyen-Orient": "Hermès in the Middle East", "Arbitrage entre héritage français et attentes culturelles des Émirats et du Koweït. Recommandation d'une collection équestre capsule, d'un défilé dans le désert et de pop-ups sur invitation. Validation du projet par Alexia Glere, Client Experience Project Manager chez Hermès, avec mention de la qualité du travail.": "Balancing French heritage with the cultural expectations of the Emirates and Kuwait. Recommendation of an equestrian capsule collection, a desert fashion show and invitation-only pop-ups. Project validated by Alexia Glere, Client Experience Project Manager at Hermès, who praised the quality of the work.", "Consulter le PDF": "View PDF", "Rapport · Experiential Luxury": "Report · Experiential Luxury", "Octobre 2025": "October 2025", "Van Cleef & Arpels : l'authentification comme expérience": "Van Cleef & Arpels: authentication as an experience", "Analyse de la transformation d'un service d'authentification de bijoux en parcours émotionnel et immersif, au service de la confiance et de l'exclusivité.": "Analysis of how a jewelry authentication service is turned into an emotional, immersive journey serving trust and exclusivity.", "Rapport · The World of Luxury": "Report · The World of Luxury", "Chanel Voyage : l'expérience yachting": "Chanel Voyage: the yachting experience", "Concept de voyage en mer entre haute couture et savoir-faire, prolongeant l'héritage de Gabrielle Chanel et son lien avec la mer.": "A voyage-at-sea concept blending haute couture and craftsmanship, extending Gabrielle Chanel's heritage and her bond with the sea.", "Rapport · Digital Luxury": "Report · Digital Luxury", "Décembre 2025": "December 2025", "Prada : une expérience digitale": "Prada: a digital experience", "Étude d'une expérience en ligne qui prolonge la rencontre de service en boutique, du positionnement de la marque à la stratégie de mise en œuvre.": "Study of an online experience that extends the in-store service encounter, from brand positioning to implementation strategy.", "Échanger sur une opportunité": "Let's discuss an opportunity", "Réponse sous 48 h": "Reply within 48 hours", "Réponse sous 48h": "Reply within 48 hours", "Pour toute opportunité ou prise de contact, un message suffit. Le CV est également téléchargeable en PDF.": "For any opportunity or inquiry, a message is all it takes. The CV is also available as a PDF.", "E-mail": "Email", "Curriculum vitæ": "Curriculum vitae", "Télécharger le PDF": "Download PDF", "Photographie — Automobile · Architecture · Nature": "Photography — Automotive · Architecture · Nature", "L'instant, la ligne, la lumière": "The moment, the line, the light", "Enzo Maronnier. Un regard porté sur l'automobile de caractère, l'architecture et les paysages qui prennent le temps.": "Enzo Maronnier. A perspective on distinctive automobiles, architecture and landscapes that stand the test of time.", "Voir la galerie": "View the gallery", "Prendre contact": "Get in touch", "Galerie": "Gallery", "Tout": "All", "Automobile": "Automotive", "Dernière danse, Catalogne": "Last dance, Catalonia", "Roue contre roue": "Wheel to wheel", "Dino, rayonnante": "Dino, radiant", "Formes sous saule": "Shapes beneath a willow", "En direct": "Live", "Sur Instagram": "On Instagram", "Avant / Après": "Before / After", "Retouche photo": "Photo retouching", "Un aperçu du travail": "A glimpse of the work", "Un aperçu de mon travail de retouche : glisse le curseur pour comparer la photo brute et sa version finale.": "A glimpse of my retouching work: drag the slider to compare the raw photo with its final version.", "Cinéma": "Cinema", "Court métrage": "Short film", "Prochainement": "Coming soon", "Un court métrage dans lequel j'ai joué sera présenté ici : synopsis, affiche et extrait vidéo, dès sa diffusion.": "A short film in which I acted will be presented here: synopsis, poster and video excerpt, as soon as it is released.", "À propos": "About", "Le photographe": "The photographer", "Étudiant à KEDGE Business School, je partage mon temps entre la finance et la photographie. Cette dernière est née d'une passion pour l'automobile de caractère, avant de s'élargir à l'architecture et aux paysages qui l'entourent.": "A student at KEDGE Business School, I split my time between finance and photography. The latter grew out of a passion for distinctive automobiles before widening to architecture and the landscapes around them.", "Mon approche reste la même quel que soit le sujet : chercher la ligne juste, la lumière du bon moment, et cette forme de permanence qui distingue un objet ou un lieu bien pensé.": "My approach stays the same whatever the subject: finding the right line, the light of the right moment, and that sense of permanence that sets apart a well-conceived object or place.", "Ce site est aussi le point de départ d'un futur service de prestation photographique, pensé pour des événements automobiles, des séances en extérieur et des projets sur mesure.": "This site is also the starting point of a future photography service, designed for automotive events, outdoor sessions and tailor-made projects.", "Année de pratique": "Year of practice", "Clichés en ligne": "Shots online", "Univers explorés": "Worlds explored", "Découvrir mon parcours professionnel": "Discover my professional background", "Discutons de votre projet": "Let's talk about your project", "Nom": "Name", "Envoyer": "Send", "Localisation": "Location", "Réseaux": "Social", "Suivre le travail": "Follow the work", "Retrouvez-moi ailleurs": "Find me elsewhere", "Portfolio professionnel et artistique": "Professional and artistic portfolio", "Navigation principale": "Main navigation", "Portrait d'Enzo Maronnier": "Portrait of Enzo Maronnier", "Emplacement réservé au court métrage": "Placeholder for the short film"};
     var DESC = { fr: document.querySelector('meta[name="description"]').content,
                  en: 'Portfolio of Enzo Maronnier: professional background in luxury marketing and sales, and artistic work in photography.' };
     var norm = function(t){ return t.replace(/\s+/g, ' ').trim(); };
