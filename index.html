@@ -310,6 +310,19 @@
   .stats{ display:grid; grid-template-columns: repeat(3,1fr); gap:24px; margin-top:38px; border-top:1px solid var(--line); padding-top:32px; }
   .stat b{ font-family:'Cormorant Garamond','Cormorant Fallback',serif; font-size:2.1rem; font-weight:500; display:block; }
   .stat span{ color:var(--muted); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; }
+
+  /* À propos compact : texte à gauche, chiffres à droite */
+  #apropos .about{ display:block; max-width:none; }
+  #apropos .about > div{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr); grid-template-rows:repeat(4,auto); column-gap:clamp(32px,6vw,80px); align-items:start; align-content:start; }
+  #apropos .about p{ grid-column:1; margin:0 0 14px; line-height:1.75; max-width:62ch; }
+  #apropos .about .stats{ grid-column:2; grid-row:1 / span 4; align-self:start; margin:0; padding:0 0 0 clamp(24px,3vw,40px); border-top:none; border-left:1px solid var(--line); grid-template-columns:1fr; gap:22px; }
+  #apropos .about .about-link{ grid-column:1; margin:10px 0 0; }
+  #apropos .section-head{ margin-bottom:28px; }
+  @media (max-width:720px){
+    #apropos .about > div{ display:block; }
+    #apropos .about .stats{ grid-template-columns:repeat(3,1fr); gap:12px; padding:18px 0 0; margin:18px 0 0; border-left:none; border-top:1px solid var(--line); }
+    #apropos .about .about-link{ margin-top:20px; }
+  }
   .about .about-link{ margin:30px 0 0; }
   .about .about-link a{ color:var(--text); }
   @media (hover:hover) and (pointer:fine){ .about .about-link a:hover{ color:var(--accent); } }
@@ -512,7 +525,7 @@
   @keyframes panelIn{ from{ opacity:0; transform:translate3d(0,14px,0); } to{ opacity:1; transform:none; } }
   /* Galerie : les photos occupent tout l'écran */
   /* Accueil artistique : photo plein écran, boutons en bas au centre */
-  #art-home{ min-height:100svh; }
+  #art-home{ min-height:100svh; padding-top:90px; padding-bottom:clamp(110px,15svh,160px); }
   #art-home .hero-cta{ position:absolute; z-index:3; left:0; right:0; bottom:max(7svh,28px); margin:0 auto; width:max-content; max-width:92vw; }
   #art-home .hero-fade{ height:30%; }
   @media (max-width:720px){
@@ -1129,10 +1142,6 @@
         <h3>Le fruit défendu</h3>
         <p class="film-collab">Projet réalisé en collaboration avec des étudiants de l’EFAP.</p>
         <p class="film-synopsis">Flora est engagée pour préparer le repas d’un anniversaire de mariage chez un couple qu’elle ne connaît pas. Cet évènement prend toutefois une tournure inattendue lorsqu’elle y retrouve un visage familier. Entre malaise, non-dits et faux-semblants, cette rencontre va rapidement bouleverser le cours de la journée.</p>
-        <div class="film-credits">
-          <div><h4>Casting</h4><dl><div><dt>Flora</dt><dd>Ilona Basset</dd></div><div><dt>Thomas</dt><dd>Enzo Maronnier</dd></div><div><dt>Claire</dt><dd>Carla Goret</dd></div></dl></div>
-          <div><h4>Équipe de production</h4><dl><div><dt>Directrice de production</dt><dd>Carla Goret</dd></div><div><dt>Coordinatrice d’acteurs et d’intimité</dt><dd>Barbara Gamet</dd></div><div><dt>Cheffe opératrice</dt><dd>Happy Domni Touko</dd></div><div><dt>Scénariste et cheffe déco/accessoires</dt><dd>Cyndie Chanas</dd></div><div><dt>Monteuse son et vidéo</dt><dd>Lou-Ann’ Thebeault</dd></div></dl></div>
-        </div>
         <a class="link-u" href="https://youtu.be/sfVw-39WtLk" target="_blank" rel="noopener">Voir sur YouTube</a>
       </div>
     </div>
