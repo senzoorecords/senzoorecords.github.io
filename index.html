@@ -38,24 +38,51 @@
   [hidden]{ display:none !important; }
   :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
 
-  /* NAV : deux onglets */
+  /* NAV : barre fixe + tiroir qui repousse le contenu vers le bas */
+  :root{ --push:0px; --ease:cubic-bezier(.22,.8,.2,1); }
   header{
     position:fixed; top:0; left:0; right:0; z-index:50;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  nav{
+  .bar{
     display:flex; align-items:center; justify-content:space-between; gap:24px;
-    padding: 20px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto;
+    padding: 18px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto;
   }
   .logo{
     font-family:'Cormorant Garamond', serif; font-weight:500; font-size:1.35rem;
     letter-spacing: 0.04em; text-decoration:none;
   }
   .logo span{ color: var(--accent); }
+  .menu-btn{
+    display:inline-flex; align-items:center; gap:14px; background:transparent; border:0; cursor:pointer;
+    color:var(--muted); font-family:'Jost',sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase;
+    padding:8px 0; transition:color .2s;
+  }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"]{ color:var(--text); }
+  .menu-icon{ position:relative; width:24px; height:10px; display:block; }
+  .menu-icon::before, .menu-icon::after{
+    content:''; position:absolute; left:0; right:0; height:1px; background:currentColor;
+    transition: transform .55s var(--ease), top .55s var(--ease);
+  }
+  .menu-icon::before{ top:0; } .menu-icon::after{ top:9px; }
+  .menu-btn[aria-expanded="true"] .menu-icon::before{ top:4.5px; transform:rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-icon::after{ top:4.5px; transform:rotate(-45deg); }
+
+  .drawer{
+    height:var(--push); overflow:hidden; visibility:hidden; border-top:1px solid transparent;
+    transition: height .55s var(--ease), border-color .55s var(--ease), visibility 0s linear .55s;
+  }
+  header[data-open="true"] .drawer{ visibility:visible; border-top-color:var(--line); transition-delay:0s; }
+  .drawer-inner{ max-width:1180px; margin:0 auto; padding:14px clamp(20px,5vw,56px); opacity:0; transform:translateY(-6px);
+    transition: opacity .4s ease, transform .55s var(--ease); }
+  header[data-open="true"] .drawer-inner{ opacity:1; transform:none; transition-delay:.12s; }
+  .header-push{ height:var(--push); transition: height .55s var(--ease); }
+  .no-anim, .no-anim *{ transition:none !important; }
+
   .nav-right{ display:flex; align-items:center; gap:clamp(24px,4vw,48px); }
-  .tabs{ display:flex; gap:clamp(22px,3vw,40px); }
+  .tabs{ display:flex; gap:clamp(22px,3vw,40px); margin-right:auto; }
   .tab, .nav-contact{
     text-decoration:none; color:var(--muted); font-size:0.8rem;
     letter-spacing:0.14em; text-transform:uppercase; transition: color .2s;
@@ -70,17 +97,6 @@
   .tab[aria-current="page"]{ color: var(--text); }
   .tab[aria-current="page"]::after{ transform: scaleX(1); }
   .nav-contact{ padding-left:clamp(24px,4vw,48px); border-left:1px solid var(--line); }
-
-  @media (max-width:720px){
-    nav{ flex-wrap:wrap; row-gap:0; padding-bottom:0; }
-    .logo{ font-size:1.2rem; padding-bottom:12px; }
-    .nav-right{ display:contents; }
-    .nav-contact{ display:none; }
-    .tabs{ order:3; width:calc(100% + 2 * clamp(20px,5vw,56px)); display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 calc(-1 * clamp(20px,5vw,56px)); border-top:1px solid var(--line); }
-    .tab{ text-align:center; padding:13px 0; }
-    .tab::after{ bottom:-1px; }
-  }
-
   .nav-ig{ display:inline-flex; align-items:center; color:var(--muted); margin-left:-14px; transition: color .2s; }
   .nav-ig:hover{ color:var(--accent); }
   .lang-toggle{
@@ -89,7 +105,16 @@
     margin-left:-12px; transition: color .2s, border-color .2s;
   }
   .lang-toggle:hover{ color:var(--accent); border-color:var(--accent); }
-  @media (max-width:720px){ .nav-ig{ margin:0 0 12px auto; } .lang-toggle{ margin:0 0 12px 14px; } }
+  @media (max-width:720px){
+    .bar{ padding-top:14px; padding-bottom:14px; }
+    .logo{ font-size:1.2rem; }
+    .nav-right{ flex-wrap:wrap; gap:0; }
+    .tabs{ width:100%; display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 0 12px; border-bottom:1px solid var(--line); }
+    .tab{ text-align:center; padding:13px 0; }
+    .tab::after{ bottom:-1px; }
+    .nav-contact{ border-left:0; padding-left:0; margin-right:auto; }
+    .nav-ig{ margin:0; } .lang-toggle{ margin:0 0 0 16px; }
+  }
 
   /* HERO artistique : bannière plein écran */
   .hero-banner{
@@ -158,9 +183,9 @@
   }
 
   /* SECTIONS communes */
-  section{ padding: 110px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto; scroll-margin-top:72px; }
+  section{ padding: 110px clamp(20px,5vw,56px); max-width:1180px; margin:0 auto; scroll-margin-top:calc(72px + var(--push)); }
   section.hero-banner{ max-width:none; margin:0; padding: 140px 24px 0; scroll-margin-top:0; }
-  @media (max-width:720px){ section{ scroll-margin-top:110px; } section.hero-banner{ scroll-margin-top:0; } }
+  @media (max-width:720px){ section{ scroll-margin-top:calc(64px + var(--push)); } section.hero-banner{ scroll-margin-top:0; } }
   .section-head{
     display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
     margin-bottom:56px; padding-bottom:24px; border-bottom:1px solid var(--line); flex-wrap:wrap;
@@ -492,27 +517,35 @@
 <body>
 <div class="container">
 
-<header>
-  <nav aria-label="Navigation principale">
+<header id="site-header" data-open="true">
+  <nav class="bar" aria-label="Navigation principale">
     <a class="logo" href="#">Enzo <span>Maronnier</span></a>
-    <div class="nav-right">
-      <div class="tabs">
-        <a class="tab" href="#professionnel" data-tab="professionnel">Professionnel</a>
-        <a class="tab" href="#artistique" data-tab="artistique" aria-current="page">Artistique</a>
-      </div>
-      <a class="nav-contact" href="mailto:enzomaronnier.pro@gmail.com" data-contact>Contact</a>
-      <a class="nav-ig" href="https://www.instagram.com/by.senzoo" target="_blank" rel="noopener" aria-label="Instagram @by.senzoo" title="Instagram @by.senzoo">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="true" aria-controls="drawer">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <div class="drawer-inner" id="drawer-inner">
+      <div class="nav-right">
+        <div class="tabs">
+          <a class="tab" href="#professionnel" data-tab="professionnel" aria-current="page">Professionnel</a>
+          <a class="tab" href="#artistique" data-tab="artistique">Artistique</a>
+        </div>
+        <a class="nav-contact" href="mailto:enzomaronnier.pro@gmail.com" data-contact>Contact</a>
+        <a class="nav-ig" href="https://www.instagram.com/by.senzoo" target="_blank" rel="noopener" aria-label="Instagram @by.senzoo" title="Instagram @by.senzoo">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
       </a>
-      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language" lang="en">EN</button>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language" lang="en">EN</button>
+      </div>
     </div>
-  </nav>
+  </div>
 </header>
+<div class="header-push" aria-hidden="true"></div>
 
 <!-- ============================================================ -->
 <!-- ONGLET PROFESSIONNEL                                         -->
 <!-- ============================================================ -->
-<main id="professionnel" data-view hidden>
+<main id="professionnel" data-view>
 
   <section class="pro-intro">
     <div>
@@ -729,7 +762,7 @@
 <!-- ============================================================ -->
 <!-- ONGLET ARTISTIQUE                                            -->
 <!-- ============================================================ -->
-<main id="artistique" data-view>
+<main id="artistique" data-view hidden>
 
   <section class="hero-banner">
     <div class="hero-bg"></div>
@@ -946,7 +979,7 @@
      #professionnel et #artistique ouvrent un onglet, toute autre ancre ouvre l'onglet qui la contient.
      Pour changer l'onglet affiché par défaut, modifier DEFAULT_VIEW. */
   (function(){
-    var DEFAULT_VIEW = 'artistique';
+    var DEFAULT_VIEW = 'professionnel';
     var views = {
       professionnel: document.getElementById('professionnel'),
       artistique: document.getElementById('artistique')
@@ -1086,6 +1119,33 @@
 
     window.addEventListener('hashchange', route);
     route();
+  })();
+
+  /* Menu : tiroir qui repousse le contenu vers le bas, état mémorisé */
+  (function(){
+    var header = document.getElementById('site-header'), btn = document.getElementById('menu-btn'),
+        inner = document.getElementById('drawer-inner'), root = document.documentElement;
+    if (!header || !btn || !inner) return;
+    var KEY = 'menu-open', open = true;
+    try { if (localStorage.getItem(KEY) === '0') open = false; } catch (e) {}
+    function measure(){ return inner.offsetHeight + 1; }
+    function render(){
+      header.setAttribute('data-open', open ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      root.style.setProperty('--push', open ? measure() + 'px' : '0px');
+    }
+    function set(v, persist){
+      open = v; render();
+      if (persist) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }
+    }
+    root.classList.add('no-anim'); render();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('no-anim'); }); });
+    btn.addEventListener('click', function(){ set(!open, true); });
+    header.addEventListener('keydown', function(e){ if (e.key === 'Escape' && open) { set(false, true); btn.focus(); } });
+    if (window.ResizeObserver) new ResizeObserver(function(){ if (open) root.style.setProperty('--push', measure() + 'px'); }).observe(inner);
+    window.addEventListener('resize', function(){ if (open) root.style.setProperty('--push', measure() + 'px'); });
+    /* sur téléphone, le tiroir se referme après le choix d'un onglet */
+    header.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ if (window.innerWidth <= 720) set(false, false); }); });
   })();
 
   /* Langue : français (par défaut) ou anglais. Les textes français restent dans le HTML ;
