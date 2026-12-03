@@ -271,7 +271,9 @@
   .gallery-more{ display:flex; justify-content:center; margin-top:36px; }
   .gallery-more .btn{ cursor:pointer; background:transparent; color:var(--text); border-color:var(--line); }
 
-  #before-after-embed{ min-height: 80px; }
+  #before-after-embed{ min-height:80px; width:100%; max-width:100%; margin:0 auto; }
+  #before-after-embed iframe{ display:block; width:100%; max-width:100%; margin:0 auto; border:0; }
+  @media (max-width:720px){ #before-after-embed iframe{ height:auto; aspect-ratio:3/2; } }
 
   /* Téléphone : espacements resserrés, vignettes verticales, textes à l'échelle */
   @media (max-width:720px){
@@ -513,6 +515,14 @@
   #art-home{ min-height:100svh; }
   #art-home .hero-cta{ position:absolute; z-index:3; left:0; right:0; bottom:max(7svh,28px); margin:0 auto; width:max-content; max-width:92vw; }
   #art-home .hero-fade{ height:30%; }
+  @media (max-width:720px){
+    #art-home{ flex-direction:column; justify-content:flex-start; padding-top:calc(176px + 68.5vw + 24px); padding-bottom:48px; min-height:100svh; }
+    #art-home .hero-bg{ background-size:cover; }
+    #art-home .hero-bg::after{ inset:176px 0 auto 0; height:68.5vw; background-size:cover; background-position:center top; -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent); mask-image:linear-gradient(to bottom,#000 70%,transparent); }
+    #art-home .hero-fade{ height:100%; background:linear-gradient(to bottom,transparent 30%,var(--bg) 100%); }
+    #art-home .hero-cta{ position:relative; left:auto; right:auto; bottom:auto; margin:28px auto 0; width:100%; justify-content:center; }
+  }
+
     /* Galerie : pleine largeur, photos entières (aucun recadrage), défilement vertical */
   #galerie{ position:fixed; inset:0; z-index:5; max-width:none; margin:0; padding:76px 0 0; background:var(--bg); overflow-y:auto; overscroll-behavior:contain; }
   .mosaic{ display:flex; flex-direction:column; width:100%; gap:3px; }
@@ -676,7 +686,7 @@
 
   .presta{ display:grid; grid-template-columns:1.4fr auto; gap:48px; align-items:center; padding:36px; border:1px solid var(--line); border-left:2px solid var(--accent); background:var(--surface-2); }
   .presta p{ margin:0; color:var(--muted); line-height:1.85; font-size:1.06rem; max-width:64ch; }
-  @media (max-width:860px){ .presta{ grid-template-columns:1fr; gap:26px; padding:26px 22px; } }
+  @media (max-width:860px){ .presta{ grid-template-columns:1fr; gap:26px; padding:26px 22px; justify-items:center; } .presta p{ justify-self:stretch; } .presta .btn{ width:100%; max-width:340px; text-align:center; justify-content:center; display:inline-flex; align-items:center; } }
 
   /* ===== CIRCUIT / PARCOURS ===== */
   .circuit{ display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
@@ -1099,7 +1109,7 @@
     </p>
     <div id="before-after-embed">
       <iframe src="https://emb.fouita.com/widget/0x53e090/ftjk6yj53"
-        title="Retouch Slider" width="90%" height="500" frameborder="0" loading="lazy">
+        title="Retouch Slider" width="100%" height="500" frameborder="0" loading="lazy">
       </iframe>
     </div>
   </section>
