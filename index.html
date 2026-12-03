@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
+<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
 <title>Enzo Maronnier | Portfolio</title>
 <meta name="description" content="Portfolio d'Enzo Maronnier : parcours professionnel en marketing du luxe et vente, et travail artistique en photographie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   /* Polices de secours : métriques approchées pour limiter le saut quand les polices Google arrivent */
   @font-face{ font-family:'Cormorant Fallback'; src:local('Times New Roman'), local('Times'); size-adjust:92%; ascent-override:92%; descent-override:30%; line-gap-override:0%; }
@@ -364,8 +365,8 @@
   #certifications, #retouche, #contact-pro, #contact{
     background: var(--surface-2); box-shadow: 0 0 0 100vmax var(--surface-2); clip-path: inset(0 -100vmax);
   }
-  .pro-portrait{ border-radius:2px; box-shadow: 0 30px 70px rgba(0,0,0,.55), 18px 18px 0 -1px rgba(255,199,44,.35); }
-  .about-photo{ box-shadow: 0 30px 70px rgba(0,0,0,.5), -16px 16px 0 -1px rgba(255,199,44,.3); }
+  .pro-portrait{ border-radius:2px; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+  .about-photo{ box-shadow: 0 30px 70px rgba(0,0,0,.5); }
 
   /* chiffres clés */
   .skills{ padding-top:36px; padding-bottom:0; }
@@ -426,13 +427,14 @@
     font:inherit; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; padding:8px 16px; cursor:pointer; transition:color .2s, border-color .2s; }
   @media (hover:hover) and (pointer:fine){ #intro .skip:hover{ color:var(--accent); border-color:var(--accent); } }
   html.intro-on, html.intro-on body{ overflow:hidden; }
-  /* Partie pro : titres en capitales, police condensée plus brute */
-  #professionnel h1, #professionnel h2, #professionnel h3, .pro-intro p.status, .landing-head .status{
-    font-family:'Barlow Condensed','Barlow Fallback','Oswald','Arial Narrow',sans-serif; text-transform:uppercase; font-weight:700; letter-spacing:.02em;
+  /* Titres : serif fin, sans capitales */
+  #professionnel h1, #professionnel h2, #professionnel h3{
+    font-family:'Cormorant Garamond','Cormorant Fallback',serif; text-transform:none; font-weight:400; letter-spacing:-.005em;
   }
-  #professionnel h1{ line-height:.92; letter-spacing:0; }
-  #professionnel h2{ line-height:1; }
-  .pro-intro p.status, .landing-head .status{ font-weight:600; letter-spacing:.08em; font-size:1.15rem; }
+  #professionnel h1{ line-height:.95; font-weight:400; font-size:clamp(3.2rem,8vw,6.4rem); }
+  #professionnel h2{ line-height:1.05; font-size:clamp(2.2rem,4.4vw,3.4rem); }
+  #professionnel h3{ font-weight:500; }
+  .pro-intro p.status, .landing-head .status{ font-family:'Cormorant Garamond','Cormorant Fallback',serif; font-style:italic; text-transform:none; font-weight:500; letter-spacing:0; font-size:1.35rem; }
   /* Socle mobile */
   html{ -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; }
   a, button, [role="button"], .choice, .chips li{ touch-action:manipulation; }
@@ -446,6 +448,27 @@
   .choice:active, .btn-primary:active, .btn-ghost:active, .btn-outline:active, .filter-btn:active, .lang-toggle:active, .chips li:active{ transform:scale(.97); }
 
 
+
+  /* Mode clair : même structure, jaune assombri pour rester lisible sur fond clair */
+  html[data-theme="light"]{
+    color-scheme: light;
+    --bg:#f7f6f1; --surface:#f7f6f1; --surface-2:#eeece5; --text:#14130f; --muted:#5d5b53;
+    --line:rgba(20,19,15,.2); --accent:#a87400; --accent-deep:#7d5600;
+  }
+  html[data-theme="light"] body{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  html[data-theme="light"] .choice{ --text:#f5f3ea; --muted:#c9c7bf; --accent:#ffc72c; --line:rgba(245,243,234,.2); }
+  html[data-theme="light"] .circuit.story .circuit-map, html[data-theme="light"] .circuit-map{ background:#151515; }
+  html[data-theme="light"] .choice h2, html[data-theme="light"] .choice .go{ color:#f5f3ea; }
+  html[data-theme="light"] .btn-primary{ color:#fff; }
+  html[data-theme="light"] .btn-outline:hover, html[data-theme="light"] .btn-ghost:hover{ color:#fff; }
+  html[data-theme="light"] .pro-portrait, html[data-theme="light"] .about-photo{ box-shadow:0 24px 50px rgba(20,19,15,.25); }
+  .theme-toggle{ background:transparent; border:1px solid var(--line); border-radius:999px; color:var(--muted); cursor:pointer; width:30px; height:26px; display:inline-grid; place-items:center; padding:0; transition:color .2s, border-color .2s; }
+  .theme-toggle svg{ width:15px; height:15px; }
+  .theme-toggle .ico-sun{ display:none; }
+  html[data-theme="light"] .theme-toggle .ico-sun{ display:block; }
+  html[data-theme="light"] .theme-toggle .ico-moon{ display:none; }
+  @media (hover:hover) and (pointer:fine){ .theme-toggle:hover{ color:var(--accent); border-color:var(--accent); } }
+  .theme-toggle:active{ transform:scale(.94); }
   /* Épure : plus de sur-titres ni de légendes dans les en-têtes de section */
   .section-head .kicker, .section-head .num:not(#shot-count){ display:none; }
   .section-head{ align-items:flex-end; }
@@ -484,12 +507,12 @@
   /* Rendus : lignes lisibles plutôt que quatre cartes identiques */
   .rendus{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line); }
   .rendu{ display:grid; grid-template-columns:200px minmax(0,1.1fr) minmax(0,1.5fr); grid-template-areas:"meta title desc" "meta title link";
-    column-gap:clamp(20px,3vw,48px); row-gap:10px; align-items:start; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:26px 8px; background:transparent; }
+    column-gap:clamp(20px,3vw,48px); row-gap:10px; align-items:start; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:34px clamp(22px,3.4vw,48px); background:transparent; }
   .rendu .meta{ grid-area:meta; display:flex; flex-direction:column; gap:6px; font-size:.85rem; }
   .rendu h3{ grid-area:title; margin:0; font-size:1.5rem; line-height:1.15; }
   .rendu p{ grid-area:desc; margin:0; }
   .rendu .rendu-link{ grid-area:link; justify-self:start; }
-  @media (max-width:860px){ .rendu{ grid-template-columns:1fr; grid-template-areas:"meta" "title" "desc" "link"; padding:22px 4px; } .rendu .meta{ flex-direction:row; justify-content:space-between; } }
+  @media (max-width:860px){ .rendu{ grid-template-columns:1fr; grid-template-areas:"meta" "title" "desc" "link"; padding:26px 22px; } .rendu .meta{ flex-direction:row; justify-content:space-between; } }
   /* Formation, langues, certifications : deux colonnes */
   .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:start; }
   .edu-col .group-title{ margin:0 0 16px; } .edu-col .group-title:not(:first-child){ margin-top:40px; }
@@ -549,14 +572,20 @@
   /* Rendus : inversion des couleurs au survol */
   .rendu{ transition: transform .25s, border-color .25s, box-shadow .25s, background-color .25s, color .25s; }
   .rendu h3, .rendu p, .rendu .meta, .rendu .rendu-link{ transition: color .25s, border-color .25s; }
-  .rendu:focus-within{ background:var(--text); border-color:var(--text); color:var(--bg); }
-  @media (hover:hover) and (pointer:fine){ .rendu:hover{ background:var(--text); border-color:var(--text); color:var(--bg); } }
-  .rendu:focus-within h3{ color:var(--bg); }
-  @media (hover:hover) and (pointer:fine){ .rendu:hover h3{ color:var(--bg); } }
-  .rendu:focus-within p, .rendu:focus-within .meta{ color:#4a463d; }
-  @media (hover:hover) and (pointer:fine){ .rendu:hover p, .rendu:hover .meta{ color:#4a463d; } }
-  .rendu:focus-within .rendu-link{ color:var(--bg); border-bottom-color:var(--bg); }
-  @media (hover:hover) and (pointer:fine){ .rendu:hover .rendu-link{ color:var(--bg); border-bottom-color:var(--bg); } }
+  .rendu{ min-height:0; }
+  /* Survol : photo de la marque en fond, texte clair par-dessus */
+  .rendu{ position:relative; overflow:hidden; isolation:isolate; }
+  .rendu::before, .rendu::after{ content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition:opacity .45s var(--ease), transform .9s var(--ease); pointer-events:none; }
+  .rendu::before{ background:var(--img) center/cover no-repeat; transform:scale(1.06); }
+  .rendu::after{ background:linear-gradient(90deg, rgba(8,8,8,.88), rgba(8,8,8,.62) 60%, rgba(8,8,8,.78)); }
+  .rendu:focus-within::before, .rendu:focus-within::after{ opacity:1; }
+  .rendu:focus-within::before{ transform:none; }
+  .rendu:focus-within h3{ color:#fff; } .rendu:focus-within p{ color:#e9e6dc; } .rendu:focus-within .meta{ color:#d3d0c5; } .rendu:focus-within .rendu-link{ color:#fff; border-bottom-color:var(--accent-on-img,#ffc72c); }
+  @media (hover:hover) and (pointer:fine){
+    .rendu:hover{ border-color:transparent; box-shadow:none; transform:none; }
+    .rendu:hover::before, .rendu:hover::after{ opacity:1; } .rendu:hover::before{ transform:none; }
+    .rendu:hover h3{ color:#fff; } .rendu:hover p{ color:#e9e6dc; } .rendu:hover .meta{ color:#d3d0c5; } .rendu:hover .rendu-link{ color:#fff; border-bottom-color:#ffc72c; }
+  }
 
   .presta{ display:grid; grid-template-columns:1.4fr auto; gap:48px; align-items:center; padding:36px; border:1px solid var(--line); border-left:2px solid var(--accent); background:var(--surface-2); }
   .presta p{ margin:0; color:var(--muted); line-height:1.85; font-size:1.06rem; max-width:64ch; }
@@ -649,6 +678,7 @@
       <a class="nav-ig" href="https://www.instagram.com/by.senzoo" target="_blank" rel="noopener" aria-label="Instagram @by.senzoo" title="Instagram @by.senzoo">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
       </a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Mode clair / sombre" title="Mode clair / sombre"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
       <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language" lang="en">EN</button>
     </div>
   </nav>
@@ -789,25 +819,25 @@
     <p class="rendus-intro rendus-sup">Travaux réalisés sous la supervision de <a class="link-u" href="https://www.linkedin.com/in/jonas-holmqvist-6a9a834/" target="_blank" rel="noopener">Jonas Holmqvist</a>, Senior Lecturer en marketing du luxe à KEDGE Business School, docteur en marketing de la Hanken School of Economics (Finlande).</p>
 
     <div class="rendus">
-      <article class="rendu">
+      <article class="rendu" style="--img:url(images/rendu-hermes.webp)">
         <div class="meta"><span>Étude de cas · International Luxury</span><span>2025</span></div>
         <h3>Hermès au Moyen-Orient</h3>
         <p>Arbitrage entre héritage français et attentes culturelles des Émirats et du Koweït. Recommandation d'une collection équestre capsule, d'un défilé dans le désert et de pop-ups sur invitation. Validation du projet par Alexia Glere, Client Experience Project Manager chez Hermès, avec mention de la qualité du travail.</p>
         <a class="rendu-link" href="documents/rendus/hermes-international-luxury.pdf" target="_blank" rel="noopener">Consulter le PDF</a>
       </article>
-      <article class="rendu">
+      <article class="rendu" style="--img:url(images/rendu-vancleef.webp)">
         <div class="meta"><span>Rapport · Experiential Luxury</span><span>Octobre 2025</span></div>
         <h3>Van Cleef &amp; Arpels : l'authentification comme expérience</h3>
         <p>Analyse de la transformation d'un service d'authentification de bijoux en parcours émotionnel et immersif, au service de la confiance et de l'exclusivité.</p>
         <a class="rendu-link" href="documents/rendus/van-cleef-arpels-experiential-luxury.pdf" target="_blank" rel="noopener">Consulter le PDF</a>
       </article>
-      <article class="rendu">
+      <article class="rendu" style="--img:url(images/rendu-chanel.webp)">
         <div class="meta"><span>Rapport · The World of Luxury</span><span>Octobre 2025</span></div>
         <h3>Chanel Voyage : l'expérience yachting</h3>
         <p>Concept de voyage en mer entre haute couture et savoir-faire, prolongeant l'héritage de Gabrielle Chanel et son lien avec la mer.</p>
         <a class="rendu-link" href="documents/rendus/chanel-yachting-world-of-luxury.pdf" target="_blank" rel="noopener">Consulter le PDF</a>
       </article>
-      <article class="rendu">
+      <article class="rendu" style="--img:url(images/rendu-prada.webp)">
         <div class="meta"><span>Rapport · Digital Luxury</span><span>Décembre 2025</span></div>
         <h3>Prada : une expérience digitale</h3>
         <p>Étude d'une expérience en ligne qui prolonge la rencontre de service en boutique, du positionnement de la marque à la stratégie de mise en œuvre.</p>
@@ -1239,6 +1269,17 @@
       window.addEventListener('scroll', onScroll, { passive:true });
       window.addEventListener('resize', function(){ story = !reduce && window.innerHeight >= 560; box.classList.toggle('flat', !story); aim(current < 0 ? 0 : current); });
       aim(0); onScroll();
+    })();
+    /* Mode clair / sombre */
+    (function(){
+      var b = document.getElementById('theme-toggle'), root = document.documentElement, m = document.querySelector('meta[name="theme-color"]');
+      if (!b) return;
+      function apply(l){ if (l) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme'); if (m) m.setAttribute('content', l ? '#f7f6f1' : '#0a0a0a'); }
+      apply(root.getAttribute('data-theme') === 'light');
+      b.addEventListener('click', function(){
+        var l = root.getAttribute('data-theme') !== 'light'; apply(l);
+        try { localStorage.setItem('theme', l ? 'light' : 'dark'); } catch (e) {}
+      });
     })();
     var cf = document.getElementById('contact-form');
     var quoteMode = false;
