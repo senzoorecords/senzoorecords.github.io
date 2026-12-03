@@ -445,6 +445,21 @@
   #circuit-map{ touch-action:pan-y; }
   .choice:active, .btn-primary:active, .btn-ghost:active, .btn-outline:active, .filter-btn:active, .lang-toggle:active, .chips li:active{ transform:scale(.97); }
 
+
+  /* Épure : plus de sur-titres ni de légendes dans les en-têtes de section */
+  .section-head .kicker, .section-head .num:not(#shot-count){ display:none; }
+  .section-head{ align-items:flex-end; }
+  .section-head h2{ margin:0; }
+  /* Échelle typographique resserrée : 4 tailles de texte */
+  #professionnel p, #professionnel li, #professionnel .tl-body p{ font-size:1rem; line-height:1.7; }
+  #professionnel .meta, #professionnel .tl-date, #professionnel .rendu-link, #professionnel .chip{ font-size:.8rem; }
+  /* Boutons secondaires : remplissage jaune qui monte au survol */
+  .btn-outline, .btn-ghost{ position:relative; overflow:hidden; isolation:isolate; transition:color .3s var(--ease), border-color .3s var(--ease), transform .12s; }
+  .btn-outline::before, .btn-ghost::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--accent); transform:translateY(101%); transition:transform .35s var(--ease); }
+  @media (hover:hover) and (pointer:fine){
+    .btn-outline:hover, .btn-ghost:hover{ color:#0a0a0a; border-color:var(--accent); }
+    .btn-outline:hover::before, .btn-ghost:hover::before{ transform:none; }
+  }
   /* REDESIGN PRO */
   .section-head .kicker{ text-transform:none; letter-spacing:.02em; font-size:1rem; color:var(--accent); }
   /* Circuit : la carte reste en place pendant que les expériences défilent */
