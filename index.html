@@ -7,16 +7,16 @@
 <meta name="description" content="Portfolio d'Enzo Maronnier : parcours professionnel en marketing du luxe et vente, et travail artistique en photographie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: dark;
-    --bg: #0a1642;
-    --surface: #0a1642;
-    --surface-2: #12236b;
+    --bg: #0a0a0a;
+    --surface: #0a0a0a;
+    --surface-2: #151515;
     --text: #f5f3ea;
-    --muted: #a9b6e0;
-    --line: rgba(245,243,234,0.18);
+    --muted: #a9a79f;
+    --line: rgba(245,243,234,0.16);
     --accent: #ffc72c;
     --accent-deep: #ffdf85;
     --green: #3c4a3a;
@@ -135,7 +135,7 @@
     font-family:'Jost', sans-serif; color:var(--text);
   }
   .btn-primary{ background: var(--text); color: var(--bg); }
-  .btn-primary:hover{ background: var(--accent); border-color: var(--accent); color:#0a1642; }
+  .btn-primary:hover{ background: var(--accent); border-color: var(--accent); color:#0a0a0a; }
   .btn-ghost{ border-color: rgba(255,255,255,.7); color:#fff; }
   .btn-ghost:hover{ border-color: #fff; background: rgba(255,255,255,.12); }
   .btn-outline:hover{ border-color: var(--accent); color: var(--accent); }
@@ -374,6 +374,12 @@
   @keyframes rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
   html.intro-on{ --d:2.3s; } :root{ --d:0.1s; }
   .landing{ min-height:100svh; display:flex; flex-direction:column; padding: 96px clamp(16px,3vw,40px) clamp(16px,3vw,40px); max-width:1320px; margin:0 auto; }
+  .landing{ position:relative; }
+  .landing-car{ position:absolute; right:0; top:50%; z-index:3; width:min(66vw,1000px); aspect-ratio:1132/413; transform:translate(50%,-50%);
+    background:url(images/f1-car.webp) center/contain no-repeat; opacity:0; pointer-events:none; animation: carin 1.4s calc(var(--d) + .5s) var(--ease) forwards; }
+  @keyframes carin{ from{ opacity:0; transform:translate(62%,-50%); } to{ opacity:.2; transform:translate(50%,-50%); } }
+  @media (max-width:720px){ .landing-car{ width:96vw; top:34%; } }
+  @media (prefers-reduced-motion:reduce){ .landing-car{ animation:none; opacity:.2; } }
   .landing-head{ padding: clamp(10px,3vh,34px) 0 clamp(22px,4vh,40px); opacity:0; animation: rise .9s var(--d) var(--ease) forwards; }
   .landing-head .kicker{ font-size:0.75rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:14px; margin-bottom:16px; }
   .landing-head h1{ font-size:clamp(2.8rem,7vw,5.6rem); line-height:1; letter-spacing:-0.01em; }
@@ -387,7 +393,7 @@
   .choice + .choice{ animation-delay: calc(var(--d) + .3s); }
   .choice-bg{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:.28; transform:scale(1.04);
     transition: opacity .6s ease, transform 1.2s var(--ease); }
-  .choice::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(10,22,66,.92), rgba(10,22,66,.15) 70%); }
+  .choice::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(10,10,10,.92), rgba(10,10,10,.15) 70%); }
   .choice > *:not(.choice-bg){ position:relative; z-index:2; }
   .choice .num{ font-family:'Cormorant Garamond',serif; font-size:1rem; letter-spacing:.2em; color:var(--accent); }
   .choice h2{ font-size:clamp(2.2rem,4.6vw,3.8rem); line-height:1; }
@@ -411,13 +417,20 @@
   #intro.clear{ background-color:transparent; }
   #intro.done{ opacity:0; pointer-events:none; }
   #intro canvas{ position:absolute; inset:0; width:100%; height:100%; }
-  .gantry{ position:relative; z-index:2; display:flex; gap:clamp(10px,2.4vw,22px); padding:18px clamp(16px,3vw,28px); background:#0e1c55; border:1px solid var(--line); border-radius:14px; will-change:transform; }
-  .lamp{ width:clamp(34px,8vw,64px); height:clamp(34px,8vw,64px); border-radius:50%; background:#18287e; border:1px solid rgba(245,243,234,.1); }
+  .gantry{ position:relative; z-index:2; display:flex; gap:clamp(10px,2.4vw,22px); padding:18px clamp(16px,3vw,28px); background:#141414; border:1px solid var(--line); border-radius:14px; will-change:transform; }
+  .lamp{ width:clamp(34px,8vw,64px); height:clamp(34px,8vw,64px); border-radius:50%; background:#262626; border:1px solid rgba(245,243,234,.1); }
   .lamp.on{ background:#e5232f; box-shadow:0 0 28px 6px rgba(229,35,47,.65), inset 0 0 12px rgba(255,170,170,.5); }
   #intro .skip{ position:absolute; z-index:3; bottom:28px; right:clamp(16px,3vw,40px); background:transparent; border:1px solid var(--line); border-radius:999px; color:var(--muted);
     font:inherit; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; padding:8px 16px; cursor:pointer; transition:color .2s, border-color .2s; }
   #intro .skip:hover{ color:var(--accent); border-color:var(--accent); }
   html.intro-on, html.intro-on body{ overflow:hidden; }
+  /* Partie pro : titres en capitales, police condensée plus brute */
+  #professionnel h1, #professionnel h2, #professionnel h3, .pro-intro p.status, .landing-head .status{
+    font-family:'Barlow Condensed','Oswald','Arial Narrow','Impact',sans-serif; text-transform:uppercase; font-weight:700; letter-spacing:.02em;
+  }
+  #professionnel h1{ line-height:.92; letter-spacing:0; }
+  #professionnel h2{ line-height:1; }
+  .pro-intro p.status, .landing-head .status{ font-weight:600; letter-spacing:.08em; font-size:1.15rem; }
   .keyfigs{ padding-top:0; padding-bottom:0; }
   .keyfigs-grid{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:var(--surface-2); }
   .keyfig{ padding:34px 26px; border-left:1px solid var(--line); }
@@ -447,7 +460,7 @@
 
   /* suivre le travail : bandeau image */
   .follow{ position:relative; max-width:none; padding:120px clamp(20px,5vw,56px); border-top:none; isolation:isolate;
-    background: linear-gradient(rgba(10,22,66,.72), rgba(10,22,66,.82)), url('images/hero-mobile.webp') center 55%/cover; }
+    background: linear-gradient(rgba(10,10,10,.72), rgba(10,10,10,.82)), url('images/hero-mobile.webp') center 55%/cover; }
   .follow h2{ font-size: clamp(2rem,4vw,3rem); }
 
   @media (max-width:860px){
@@ -485,7 +498,7 @@
   .trk-base{ stroke:#1d1b17; stroke-width:30; }
   .trk{ stroke-width:9; transition: opacity .25s, stroke-width .25s; cursor:pointer; }
   .trk.s1{ stroke:#ffc72c; } .trk.s2{ stroke:#6fa8c9; } .trk.s3{ stroke:#c8674a; }
-  .pin circle{ fill:#0a1642; stroke:var(--line); stroke-width:1.5; transition: stroke .25s; }
+  .pin circle{ fill:#0a0a0a; stroke:var(--line); stroke-width:1.5; transition: stroke .25s; }
   .pin text{ fill:var(--text); font:600 14px 'Jost',sans-serif; text-anchor:middle; dominant-baseline:central; letter-spacing:.04em; }
   .pin{ cursor:pointer; }
   .finish-label{ fill:var(--muted); font:500 14px 'Jost',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
@@ -576,6 +589,7 @@
 <!-- ============================================================ -->
 <main id="accueil" data-view>
   <div class="landing">
+    <div class="landing-car" aria-hidden="true"></div>
     <div class="landing-head">
       <span class="kicker"><i class="chk" aria-hidden="true"></i>Portfolio</span>
       <h1>Enzo Maronnier</h1>
