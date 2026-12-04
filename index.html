@@ -932,6 +932,26 @@
   .section-head .num, .tl-date, .sector-date, .film-collab, .film-note{ font-style:normal; font-family:'Jost','Jost Fallback',sans-serif; }
   .about p:first-of-type::first-letter{ font-family:var(--display); font-weight:400; }
   .hero-content h1, h1, h2, h3{ font-style:normal; }
+
+  /* ===== Téléphone : en-tête allégé + contraste du titre d'accueil ===== */
+  @media (max-width:720px){
+    header{ top:calc(8px + env(safe-area-inset-top, 0px)); }
+    .bar{ row-gap:6px; flex-wrap:wrap; }
+    .logo.pill{ padding:6px 13px; font-size:.95rem; }
+    .pill-links{ padding:5px 10px; gap:8px; margin-left:auto; }
+    .pill-links .nav-ig{ display:none; }
+    .pill-menu.drawer-btn{ padding:0; width:38px; height:38px; justify-content:center; margin-left:0; flex:none; }
+    .pill-menu.drawer-btn span{ display:none; }
+    .pill-menu.drawer-btn svg{ width:18px; height:18px; }
+    .pill-tabs{ padding:4px 14px; }
+    .pill-tabs .tabs{ gap:26px; }
+    .tab{ font-size:.7rem; padding:4px 0; }
+    main#professionnel .pro-intro{ padding-top:104px; }
+    .brume::after{ content:''; position:absolute; left:0; right:0; top:0; height:420px; pointer-events:none; background:linear-gradient(180deg, rgba(3,32,61,.82) 0, rgba(3,32,61,.82) 55%, transparent 100%); }
+    html[data-theme="light"] .brume::after{ background:linear-gradient(180deg, rgba(99,156,197,.92) 0, rgba(99,156,197,.92) 55%, transparent 100%); }
+    html[data-theme="light"] .landing-head h1{ color:#03203d; }
+    html[data-theme="light"] .landing-head .status{ color:#03203d; }
+  }
 </style>
 <link rel="preload" as="image" href="images/hero-mobile.webp" media="(max-width:899px)">
 <link rel="preload" as="image" href="images/hero.webp" media="(min-width:900px)">
