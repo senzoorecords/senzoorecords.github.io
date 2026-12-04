@@ -544,9 +544,12 @@
   }
 
     /* Galerie : pleine largeur, photos entières (aucun recadrage), défilement vertical */
-  #galerie{ max-width:none; margin:0; padding:0 0 clamp(56px,8vw,96px); scroll-margin-top:0; }
+  #galerie{ max-width:none; margin:0; padding:0 0 clamp(56px,8vw,96px); scroll-margin-top:90px; }
   .gal-bar{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding:clamp(40px,6vw,72px) clamp(20px,5vw,56px) 22px; }
-  .gal-bar h2{ margin:0; }
+  #galerie .gal-bar{ background:#639CC5; color:#03203d; padding-top:clamp(22px,3vw,34px); padding-bottom:clamp(22px,3vw,34px); margin-top:clamp(40px,6vw,72px); border-top:2px solid #03203d; border-bottom:2px solid #03203d; }
+  .gal-bar h2{ margin:0; color:#03203d; font-size:clamp(2rem,4.2vw,3.2rem); }
+  #galerie .gal-toggle{ background:#03203d; color:#f6f3ec; border-color:#03203d; }
+  @media (hover:hover) and (pointer:fine){ #galerie .gal-toggle:hover{ background:#eb2f33; border-color:#eb2f33; color:#fff; } }
   .gal-toggle{ display:inline-flex; align-items:center; gap:10px; cursor:pointer; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:999px; padding:10px 18px; font:inherit; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; transition:background-color .3s var(--ease), border-color .3s var(--ease); }
   .gal-toggle svg{ transition:transform .5s var(--ease); }
   .gal-toggle[aria-expanded="false"] svg{ transform:rotate(180deg); }
@@ -555,7 +558,7 @@
   .gal-body.is-closed{ grid-template-rows:0fr; }
   .gal-inner{ overflow:hidden; min-height:0; }
   .gal-toggle{ white-space:nowrap; }
-  @media (max-width:720px){ #galerie{ scroll-margin-top:150px; } .gal-bar{ padding-top:28px; } .gal-toggle{ padding:9px 14px; letter-spacing:.1em; font-size:.7rem; } }
+  @media (max-width:720px){ #galerie{ scroll-margin-top:150px; } #galerie .gal-bar{ margin-top:28px; } .gal-toggle{ padding:9px 14px; letter-spacing:.1em; font-size:.7rem; } }
   .mosaic{ display:flex; flex-direction:column; width:100%; gap:3px; }
   .mrow{ display:flex; gap:3px; width:100%; aspect-ratio:var(--S); }
   .tile{ position:relative; margin:0; flex:var(--ar) 1 0; min-width:0; overflow:hidden; background:var(--surface-2); }
