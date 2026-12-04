@@ -314,13 +314,16 @@
   .stat span{ color:var(--muted); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; }
 
   /* À propos compact : texte à gauche, chiffres à droite */
-  #apropos .about{ display:block; max-width:none; }
+  #apropos .about{ display:grid; grid-template-columns:minmax(200px,.5fr) minmax(0,2fr); gap:clamp(28px,4vw,56px); align-items:start; max-width:none; }
+  #apropos .about-pic{ width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block; border:1px solid var(--line); box-shadow:0 24px 50px rgba(0,0,0,.4); }
   #apropos .about > div{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr); grid-template-rows:repeat(4,auto); column-gap:clamp(32px,6vw,80px); align-items:start; align-content:start; }
   #apropos .about p{ grid-column:1; margin:0 0 14px; line-height:1.75; max-width:62ch; }
   #apropos .about .stats{ grid-column:2; grid-row:1 / span 4; align-self:start; margin:0; padding:0 0 0 clamp(24px,3vw,40px); border-top:none; border-left:1px solid var(--line); grid-template-columns:1fr; gap:22px; }
   #apropos .about .about-link{ grid-column:1; margin:10px 0 0; }
   #apropos .section-head{ margin-bottom:28px; }
   @media (max-width:720px){
+    #apropos .about{ display:block; }
+    #apropos .about-pic{ max-width:300px; margin:0 0 24px; }
     #apropos .about > div{ display:block; }
     #apropos .about .stats{ grid-template-columns:repeat(3,1fr); gap:12px; padding:18px 0 0; margin:18px 0 0; border-left:none; border-top:1px solid var(--line); }
     #apropos .about .about-link{ margin-top:20px; }
@@ -648,7 +651,12 @@
   @media (hover:hover) and (pointer:fine){ .timeline li:hover{ transform:translateX(4px); border-color:var(--accent); } }
   #certifications .timeline{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   #certifications .timeline li{ grid-template-columns:1fr; gap:10px; margin:0; background:var(--bg); }
-  .tl-date{ color:var(--accent); }
+  .tl-date{ color:var(--accent); transition:color .25s; }
+  #parcours .timeline li, #parcours .timeline li *{ transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
+  @media (hover:hover) and (pointer:fine){
+    #parcours .timeline li:hover{ background:#639CC5; border-color:#03203d; }
+    #parcours .timeline li:hover, #parcours .timeline li:hover h3, #parcours .timeline li:hover p, #parcours .timeline li:hover .tl-date, #parcours .timeline li:hover .tl-org{ color:#03203d; }
+  }
 
   .rendu{ background:var(--surface-2); transition: transform .25s, border-color .25s, box-shadow .25s; }
   @media (hover:hover) and (pointer:fine){ .rendu:hover{ transform:translateY(-4px); box-shadow:0 22px 48px rgba(0,0,0,.45); } }
@@ -1232,6 +1240,7 @@
       <span class="num">Le photographe</span>
     </div>
     <div class="about">
+      <img class="about-pic" src="images/portrait-about.webp" width="900" height="900" alt="Portrait d'Enzo Maronnier" loading="lazy" decoding="async">
       <div>
         <p>Étudiant à KEDGE Business School, je partage mon temps entre la finance et la photographie. Cette dernière est née d'une passion pour l'automobile de caractère, avant de s'élargir à l'architecture et aux paysages qui l'entourent.</p>
         <p>Mon approche reste la même quel que soit le sujet : chercher la ligne juste, la lumière du bon moment, et cette forme de permanence qui distingue un objet ou un lieu bien pensé.</p>
